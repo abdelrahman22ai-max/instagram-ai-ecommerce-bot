@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram Chatbot Dashboard</title>
+  <meta name="description" content="Dashboard for Instagram AI e-commerce chatbot interactions" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="ig-app dashboard-page">
+  <div class="dashboard-shell">
+    <aside class="side-panel dashboard-side">
+      <a href="/dashboard" class="brand-card" aria-label="Instagram AI Dashboard">
+        <div class="brand-mark">IG</div>
+        <div>
+          <p class="eyebrow">Admin console</p>
+          <h1>Instagram AI</h1>
+        </div>
+      </a>
+
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="/dashboard"><span>📊</span> لوحة التحكم</a>
+        <a class="nav-item" href="/simulator"><span>💬</span> المحاكي</a>
+        <a class="nav-item" href="/webhook"><span>🔗</span> Webhook</a>
+      </nav>
+
+      <section class="status-card">
+        <div class="status-row">
+          <span class="pulse-dot"></span>
+          <strong>Bot Online</strong>
+        </div>
+        <p>Connected to local Flask backend. Real Instagram requires Meta credentials.</p>
+      </section>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="top-bar dashboard-topbar">
+        <div>
+          <p class="eyebrow">Instagram Chatbot Dashboard</p>
+          <h2>لوحة متابعة الرسائل والتعليقات</h2>
+          <p class="subtle-text">تابع كل تفاعل، رد البوت، وحالة الإرسال من مكان واحد.</p>
+        </div>
+        <div class="top-actions">
+          <a class="primary-btn" href="/simulator">Open Simulator</a>
+          <button class="ghost-btn" type="button" onclick="location.reload()">Refresh Dashboard</button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <article class="metric-card gradient-card">
+          <span class="metric-icon">💬</span>
+          <p>Total Interactions</p>
+          <strong>{{ stats.total }}</strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon">📩</span>
+          <p>Total DMs</p>
+          <strong>{{ stats.dms }}</strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon">💭</span>
+          <p>Total Comments</p>
+          <strong>{{ stats.comments }}</strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon">🧪</span>
+          <p>Simulator Tests</p>
+          <strong>{{ stats.simulator }}</strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon">📡</span>
+          <p>Webhook Events</p>
+          <strong>{{ stats.events }}</strong>
+        </article>
+        <article class="metric-card online-card">
+          <span class="metric-icon">✅</span>
+          <p>Bot Status</p>
+          <strong>Online</strong>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel-card conversations-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Conversation history</p>
+              <h3>سجل التفاعلات</h3>
+            </div>
+            <span class="count-pill">{{ stats.total }} total</span>
+          </div>
+
+          {% if conversations %}
+          <div class="conversation-list">
+            {% for conv in conversations %}
+            <article class="conversation-card">
+              <div class="conv-meta">
+                <span class="source-badge {% if conv.source_type == 'dm' %}dm{% elif conv.source_type == 'comment' %}comment{% else %}simulator{% endif %}">
+                  {% if conv.source_type == 'dm' %}DM{% elif conv.source_type == 'comment' %}Comment{% else %}Simulator{% endif %}
+                </span>
+                <span class="time-text">{{ conv.timestamp[:19] | replace('T', ' ') }}</span>
+              </div>
+
+              <div class="conv-body">
+                <div>
+                  <span class="field-label">Sender</span>
+                  <code>{{ conv.sender_id }}</code>
+                </div>
+                <div>
+                  <span class="field-label">Customer message</span>
+                  <p dir="auto">{{ conv.message }}</p>
+                </div>
+                <div>
+                  <span class="field-label">Bot reply</span>
+                  <p dir="auto">{{ conv.reply }}</p>
+                </div>
+              </div>
+
+              <div class="conv-footer">
+                {% if conv.status == 'sent' %}
+                  <span class="status-pill sent">Sent</span>
+                {% elif conv.status == 'failed' %}
+                  <span class="status-pill failed">Failed</span>
+                {% else %}
+                  <span class="status-pill simulator">Simulator</span>
+                {% endif %}
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="empty-state">
+            <div class="empty-icon">💬</div>
+            <h3>No conversations yet</h3>
+            <p>Try the simulator first, then refresh this dashboard.</p>
+            <a class="primary-btn" href="/simulator">Open Simulator</a>
+          </div>
+          {% endif %}
+        </div>
+
+        <aside class="panel-card events-panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Webhook events</p>
+              <h3>أحداث Meta الأخيرة</h3>
+            </div>
+            <span class="live-pill"><span class="pulse-dot"></span> Live</span>
+          </div>
+
+          {% if events %}
+          <div class="event-timeline">
+            {% for event in events[-6:] | reverse %}
+            <article class="event-item">
+              <span class="event-dot"></span>
+              <div>
+                <time>{{ event.timestamp[:19] | replace('T', ' ') }}</time>
+                <pre>{{ event.payload | tojson(indent=2) }}</pre>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="empty-state compact-empty">
+            <div class="empty-icon">📡</div>
+            <h3>No webhook events yet</h3>
+            <p>Events will appear here after Meta sends webhook payloads.</p>
+          </div>
+          {% endif %}
+        </aside>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

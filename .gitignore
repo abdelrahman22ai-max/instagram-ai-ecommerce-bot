@@ -1,0 +1,48 @@
+# .gitignore for Instagram AI E-commerce Chatbot
+
+# Environment variables (contains real API keys - NEVER commit this)
+.env
+.env.local
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Local log files (contain conversation data)
+data/instagram_conversations.log
+data/instagram_events.log
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Test coverage
+.coverage
+htmlcov/
+# Local/runtime files
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.py[cod]
+__MACOSX/

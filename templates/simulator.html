@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram AI Store Assistant | Simulator</title>
+  <meta name="description" content="Instagram AI chatbot simulator for e-commerce stores" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="ig-app simulator-page">
+  <div class="app-shell">
+    <aside class="side-panel">
+      <a href="/simulator" class="brand-card" aria-label="Instagram AI Store Assistant">
+        <div class="brand-mark">AI</div>
+        <div>
+          <p class="eyebrow">Portfolio Demo</p>
+          <h1>Instagram AI Store Assistant</h1>
+        </div>
+      </a>
+
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="/simulator"><span>💬</span> محاكي الدردشة</a>
+        <a class="nav-item" href="/dashboard"><span>📊</span> لوحة التحكم</a>
+        <a class="nav-item" href="/webhook"><span>🔗</span> Webhook</a>
+      </nav>
+
+      <section class="status-card">
+        <div class="status-row">
+          <span class="pulse-dot"></span>
+          <strong>Bot Online</strong>
+        </div>
+        <div class="mini-grid">
+          <div><span>Mode</span><strong>Smart NLP</strong></div>
+          <div><span>Language</span><strong>AR / EN</strong></div>
+          <div><span>Channels</span><strong>DM + Comments</strong></div>
+        </div>
+      </section>
+
+      <section class="tips-card">
+        <p class="eyebrow">Quick demo flow</p>
+        <ol>
+          <li>اختر DM أو Comment.</li>
+          <li>اكتب سؤال بالعربي.</li>
+          <li>شاهد الرد يظهر فوراً.</li>
+          <li>افتح Dashboard بعد التجربة.</li>
+        </ol>
+      </section>
+    </aside>
+
+    <main class="main-panel">
+      <header class="top-bar">
+        <div>
+          <p class="eyebrow">Instagram chatbot simulator</p>
+          <h2>جرّب ردود البوت قبل ربط Instagram الحقيقي</h2>
+        </div>
+        <div class="top-actions">
+          <a class="ghost-btn" href="/dashboard">Dashboard</a>
+          <span class="online-badge"><span class="pulse-dot"></span> Online</span>
+        </div>
+      </header>
+
+      <section class="chat-layout">
+        <div class="chat-card">
+          <div class="chat-header">
+            <div class="chat-profile">
+              <div class="avatar-gradient">IG</div>
+              <div>
+                <h3>AI Store Assistant</h3>
+                <p>يرد على رسائل العملاء والتعليقات تلقائياً</p>
+              </div>
+            </div>
+
+            <div class="source-switch" role="radiogroup" aria-label="Source type">
+              <button type="button" class="source-tab active" data-source="dm">DM</button>
+              <button type="button" class="source-tab" data-source="comment">Comment</button>
+            </div>
+          </div>
+
+          <div id="chat-messages" class="chat-messages" aria-live="polite">
+            <div class="chat-date">اليوم · Demo session</div>
+
+            <div class="message-row bot-row">
+              <div class="small-avatar">AI</div>
+              <div class="message-bubble bot-bubble">
+                أهلاً بك 👋 أنا مساعد المتجر الذكي. اسألني عن السعر، التوصيل، الضمان، الدفع أو الاسترجاع.
+                <span class="message-time">Now</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-suggestions" aria-label="Quick suggestions">
+            <button type="button" onclick="sendQuick('ما هو السعر؟')">ما هو السعر؟</button>
+            <button type="button" onclick="sendQuick('كم مدة التوصيل؟')">كم مدة التوصيل؟</button>
+            <button type="button" onclick="sendQuick('هل يوجد ضمان؟')">هل يوجد ضمان؟</button>
+            <button type="button" onclick="sendQuick('كيف يمكنني الدفع؟')">كيف يمكنني الدفع؟</button>
+          </div>
+
+          <form id="chat-form" class="composer" autocomplete="off">
+            <input id="message-input" type="text" placeholder="اكتب رسالة أو تعليق لتجربة الرد..." dir="auto" />
+            <button type="submit" class="send-btn" aria-label="Send message">➤</button>
+          </form>
+        </div>
+
+        <aside class="preview-panel">
+          <div class="preview-card">
+            <p class="eyebrow">Current channel</p>
+            <h3 id="source-title">Direct Message</h3>
+            <p id="source-desc">محاكاة رسالة خاصة من عميل على Instagram.</p>
+          </div>
+
+          <div class="preview-card glass">
+            <p class="eyebrow">Supported questions</p>
+            <div class="feature-list">
+              <span>💰 السعر</span>
+              <span>🚚 التوصيل</span>
+              <span>🛡️ الضمان</span>
+              <span>💳 الدفع</span>
+              <span>↩️ الاسترجاع</span>
+              <span>📞 التواصل</span>
+            </div>
+          </div>
+
+          <div class="preview-card muted-card">
+            <p class="eyebrow">Portfolio note</p>
+            <p>هذه الواجهة تعمل بدون Instagram credentials. عند التوصيل الحقيقي، نفس الردود تعمل من خلال Meta Webhook.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let selectedSource = 'dm';
+
+    const sourceLabels = {
+      dm: {
+        title: 'Direct Message',
+        desc: 'محاكاة رسالة خاصة من عميل على Instagram.'
+      },
+      comment: {
+        title: 'Comment',
+        desc: 'محاكاة تعليق على بوست منتج في Instagram.'
+      }
+    };
+
+    document.querySelectorAll('.source-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.source-tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedSource = btn.dataset.source;
+        document.getElementById('source-title').textContent = sourceLabels[selectedSource].title;
+        document.getElementById('source-desc').textContent = sourceLabels[selectedSource].desc;
+      });
+    });
+
+    document.getElementById('chat-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      await sendMessage();
+    });
+
+    async function sendQuick(text) {
+      document.getElementById('message-input').value = text;
+      await sendMessage();
+    }
+
+    function currentTime() {
+      return new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function appendMessage(text, role) {
+      const container = document.getElementById('chat-messages');
+      const row = document.createElement('div');
+      row.className = `message-row ${role === 'user' ? 'user-row' : 'bot-row'}`;
+
+      if (role === 'bot') {
+        const avatar = document.createElement('div');
+        avatar.className = 'small-avatar';
+        avatar.textContent = 'AI';
+        row.appendChild(avatar);
+      }
+
+      const bubble = document.createElement('div');
+      bubble.className = `message-bubble ${role === 'user' ? 'user-bubble' : 'bot-bubble'}`;
+      bubble.dir = 'auto';
+      bubble.textContent = text;
+
+      const time = document.createElement('span');
+      time.className = 'message-time';
+      time.textContent = currentTime();
+      bubble.appendChild(time);
+
+      row.appendChild(bubble);
+      container.appendChild(row);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function showTyping() {
+      const container = document.getElementById('chat-messages');
+      const row = document.createElement('div');
+      row.className = 'message-row bot-row typing-row';
+      row.id = 'typing-row';
+      row.innerHTML = `
+        <div class="small-avatar">AI</div>
+        <div class="message-bubble bot-bubble typing-bubble">
+          <span></span><span></span><span></span>
+        </div>
+      `;
+      container.appendChild(row);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function hideTyping() {
+      const row = document.getElementById('typing-row');
+      if (row) row.remove();
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('message-input');
+      const message = input.value.trim();
+      if (!message) return;
+
+      appendMessage(message, 'user');
+      input.value = '';
+      showTyping();
+
+      try {
+        const response = await fetch('/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message, source_type: selectedSource })
+        });
+        const data = await response.json();
+        hideTyping();
+        appendMessage(data.reply || 'No reply received.', 'bot');
+      } catch (error) {
+        hideTyping();
+        appendMessage('حدث خطأ أثناء الاتصال بالسيرفر. تأكد أن Flask يعمل.', 'bot');
+      }
+    }
+  </script>
+</body>
+</html>
